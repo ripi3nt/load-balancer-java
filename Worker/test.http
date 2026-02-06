@@ -1,0 +1,5 @@
+### GET request to example server
+GET http://localhost:5000/health HTTP/1.1
+Host: localhost
+
+###
