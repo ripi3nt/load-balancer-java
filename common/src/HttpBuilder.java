@@ -7,8 +7,9 @@ public class HttpBuilder {
        String httpVersion = "HTTP/1.1";
        switch (res.statusCode) {
            case OK: firstLine = httpVersion + " 200 OK"; break;
-           case NOT_FOUND: firstLine = httpVersion + "HTTP/1.1 404 Not Found"; break;
-           default: firstLine = httpVersion + "HTTP/1.1 404 Not Found"; break;
+           case NOT_FOUND: firstLine = httpVersion + " 404 Not Found"; break;
+           case UNAVAILABLE: firstLine = httpVersion + " 503 Service Unavailable"; break;
+           default: firstLine = httpVersion + " 404 Not Found"; break;
        }
        AbstractList<String> lines = new LinkedList<>();
        lines.add(firstLine);

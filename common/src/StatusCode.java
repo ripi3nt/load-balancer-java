@@ -1,3 +1,3 @@
 public enum StatusCode {
-    OK, NOT_FOUND
+    OK, NOT_FOUND, UNAVAILABLE
 }
