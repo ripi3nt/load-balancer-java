@@ -1,7 +1,5 @@
 import java.io.*;
-import java.lang.reflect.Array;
-import java.net.ServerSocket;
-import java.net.Socket;
+import java.net.*;
 import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -12,7 +10,7 @@ public class Proxy {
     private Random rand;
     final private LoadBalancingAlgo algo;
     private AbstractList<ServerInfo> servers;
-    private long timeout = 10000000000L;
+    private int timeout = 10000;
 
     public Proxy(int port, LoadBalancingAlgo algo, AbstractList<ServerInfo> servers) throws IOException {
         serverSocket = new ServerSocket(port);
@@ -40,13 +38,16 @@ public class Proxy {
     }
 
     private AbstractList<String> readFromSocket(Socket socket) throws IOException {
+        socket.setSoTimeout(timeout);
         BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         ArrayList<String> lines = new ArrayList<>();
         String line;
-        long startTime = System.nanoTime();
-        while ((line = in.readLine()) != null && !line.isEmpty()) {
-            if(lines.isEmpty() && System.nanoTime() - startTime > timeout) break;
-            lines.add(line);
+        try {
+            while ((line = in.readLine()) != null && !line.isEmpty()) {
+                lines.add(line);
+            }
+        } catch (SocketTimeoutException _) {
+
         }
 
         return  lines;
@@ -59,8 +60,6 @@ public class Proxy {
         }
         out.write("\r\n");
         out.flush();
-        out.close();
-        socket.close();
     }
 
     private void handleRequest(Socket socket) throws IOException {
@@ -94,6 +93,7 @@ public class Proxy {
         AbstractList<String> resLines = HttpBuilder.build(res);
 
         writeToSocket(socket, resLines);
+        socket.close();
     }
 
     HttpResponse handleWork(AbstractList<String> message) throws IOException {
@@ -117,10 +117,13 @@ public class Proxy {
         }
     }
 
-    HttpResponse handleHealth(AbstractList<String> message) throws IOException {
-        for(ServerInfo server : servers) {
-            if(isHealthy(server, message)) {
-                return new HttpResponse(StatusCode.OK, new HashMap<>());
+    HttpResponse handleHealth(AbstractList<String> message) {
+        for (ServerInfo server : servers) {
+            try {
+                if (isHealthy(server, message)) {
+                    return new HttpResponse(StatusCode.OK, new HashMap<>());
+                }
+            } catch (Exception _) {
             }
         }
 
@@ -128,7 +131,12 @@ public class Proxy {
     }
 
     boolean isHealthy(ServerInfo server, AbstractList<String> message) throws IOException {
-        Socket forwardSocket = new Socket(server.address, server.port);
+        Socket forwardSocket = new Socket();
+       try {
+           forwardSocket.connect(new InetSocketAddress(server.address, server.port), timeout);
+       } catch (Exception e) {
+           return false;
+       }
         writeToSocket(forwardSocket, message);
         AbstractList<String> rawRes = readFromSocket(forwardSocket);
 

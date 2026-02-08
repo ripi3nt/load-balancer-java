@@ -5,8 +5,8 @@ public class RoundRobin implements LoadBalancingAlgo {
 
     @Override
     public ServerInfo chooseServer(AbstractList<ServerInfo> servers) {
-        int start = current;
-        while(!servers.get(++current % servers.size()).active || current == start) {}
+        int start = current++;
+        while(!servers.get(current % servers.size()).active || current == start) current++;
         return servers.get(current);
     }
 }

@@ -1,0 +1,17 @@
+services:
+  load-balancer:
+    build: "./Load Balancer"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - worker
+    networks:
+      - net
+
+  worker:
+    build: "./Worker"
+    networks:
+      - net
+
+networks:
+  net:
