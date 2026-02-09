@@ -2,20 +2,41 @@ import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.*;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 
 public class Server {
     private ServerSocket serverSocket;
     private Random rand;
+    private ExecutorService executor;
 
-    public Server(int port) throws IOException {
+    public Server(int port, int threadNum) throws IOException {
         serverSocket = new ServerSocket(port);
         rand = new Random();
+        executor = Executors.newFixedThreadPool(threadNum);
     }
 
     public void listen() throws IOException {
         while (true) {
             Socket socket = serverSocket.accept();
-            handleRequest(socket);
+            try {
+                executor.submit(() -> {
+                    try {
+                        handleRequest(socket);
+                    } catch (IOException e) {
+                        try {
+                            socket.close();
+                        } catch (IOException ex) {
+                            ex.printStackTrace();
+                        }
+                    }
+                });
+            } catch (RejectedExecutionException e) {
+               socket.close();
+            }
+
+            //handleRequest(socket);
         }
     }
 
