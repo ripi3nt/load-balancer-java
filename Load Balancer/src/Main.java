@@ -10,11 +10,11 @@ public class Main {
 
         //servers.add(new ServerInfo("localhost", 5001));
 
-        for (int i = 1; i <= 10 ;i++) {
+        for (int i = 1; i <= 4 ;i++) {
             servers.add(new ServerInfo("loadbalancer-worker-" + i, 8080));
         }
 
-       Proxy proxy = new Proxy(8080, rr, servers);
+       Proxy proxy = new Proxy(8080, rr, servers, 10000);
 
 
        proxy.listen();

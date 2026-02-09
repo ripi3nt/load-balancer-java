@@ -5,21 +5,27 @@ import java.util.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class Server {
     private ServerSocket serverSocket;
     private Random rand;
     private ExecutorService executor;
+    final private Logger logger;
 
     public Server(int port, int threadNum) throws IOException {
         serverSocket = new ServerSocket(port);
         rand = new Random();
         executor = Executors.newFixedThreadPool(threadNum);
+        logger = Logger.getLogger(Server.class.getName());
+        logger.setLevel(Level.SEVERE);
     }
 
     public void listen() throws IOException {
         while (true) {
             Socket socket = serverSocket.accept();
+            logger.info("Accepted connection from " + socket.getInetAddress().getHostName());
             try {
                 executor.submit(() -> {
                     try {
@@ -79,16 +85,19 @@ public class Server {
         }
         out.write("\r\n");
         out.flush();
+        logger.info("Responding back to " + socket.getInetAddress().getHostName());
         out.close();
         socket.close();
     }
 
     private void simulateWork() {
+        logger.info("Simulating work");
         int num = rand.nextInt();
         long sum = 0;
         for(int i = 1; i <= num; i++) {
             sum += i;
         }
+        logger.info("Simulated work " + sum);
     }
 
 
