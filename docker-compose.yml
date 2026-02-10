@@ -2,16 +2,19 @@ services:
   load-balancer:
     build: "./Load Balancer"
     ports:
-      - "8080:8080"
+      - "${PROXY_PORT}:8080"
     depends_on:
       - worker
     networks:
       - net
+    environment:
+      - WORKER_SCALE=${WORKER_SCALE}
 
   worker:
     build: "./Worker"
     networks:
       - net
+    scale: ${WORKER_SCALE}
 
 networks:
   net:
