@@ -57,18 +57,21 @@ public class LoadTester {
     static private void sendRequests(int count) {
         long start = System.currentTimeMillis();
         for (int i = 0; i < count; i++) {
-            sendRequest();
+            if(!sendRequest()) {
+                System.out.println("Sending request failed. Quitting...");
+                return;
+            }
         }
         long end = System.currentTimeMillis();
         System.out.println("Sending requests took " + (end - start) + "ms");
     }
 
-    static private  void sendRequest() {
+    static private boolean sendRequest() {
         Socket socket = new Socket();
         try {
             socket.connect(new InetSocketAddress("127.0.0.1", 8080), 1000);
         } catch (Exception e) {
-            return;
+            return false;
         }
 
         ArrayList<String> messages = new ArrayList<>();
@@ -78,6 +81,7 @@ public class LoadTester {
 
             try {
                 AbstractList<String> rawRes = readFromSocket(socket);
+                if(!rawRes.getFirst().endsWith("200 OK")) return false;
             } catch (IOException e) {
                 System.out.printf("Error reading from socket");
             }
@@ -91,6 +95,8 @@ public class LoadTester {
         } catch (IOException e) {
             System.out.println("Error closing socket");
         }
+
+        return true;
     }
 
     static private void writeToSocket(Socket socket, AbstractList<String> lines) throws IOException {
