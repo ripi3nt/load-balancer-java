@@ -4,6 +4,7 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/Load Balancer/Load Balancer.iml" filepath="$PROJECT_DIR$/Load Balancer/Load Balancer.iml" />
       <module fileurl="file://$PROJECT_DIR$/Load Balancer System.iml" filepath="$PROJECT_DIR$/Load Balancer System.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Tester/Tester.iml" filepath="$PROJECT_DIR$/Tester/Tester.iml" />
       <module fileurl="file://$PROJECT_DIR$/Worker/Worker.iml" filepath="$PROJECT_DIR$/Worker/Worker.iml" />
       <module fileurl="file://$PROJECT_DIR$/common/common.iml" filepath="$PROJECT_DIR$/common/common.iml" />
     </modules>

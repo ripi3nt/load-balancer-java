@@ -76,20 +76,26 @@ http://localhost:<PROXY_PORT>
 ```
 
 ---
-
 ## Testing
 
-A load testing script is available at:
+A multithreaded Java load tester is available for stress testing the load balancer.
 
+### Usage
 ```
-./test
+java LoadTester [options]
 ```
 
-The test script sends multiple HTTP requests to the load balancer and measures performance.
+### Options
+| Flag         | Description           | Default   |
+|--------------|-----------------------|-----------|
+| `-a <addr>`  | Load balancer address | 127.0.0.1 |
+| `-p <port>`  | Load balancer port    | 8080      |
+| `-t <count>` | Number of threads     | 1         |
 
-Make sure the scripts are executable:
+### Behavior
+Each thread sends 1000 requests to the target. The total elapsed time is reported once all threads finish.
 
-```bash
-chmod +x run
-chmod +x test
+### Example
+```
+java LoadTester -a 127.0.0.1 -p 8080 -t 4
 ```
