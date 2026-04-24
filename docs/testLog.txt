@@ -1,0 +1,181 @@
+========================================
+Running with WORKER_SCALE=2
+========================================
+[+] up 4/4
+ ✔ Network loadbalancer_net               Created                                                                                                                                                                   0.0s
+ ✔ Container loadbalancer-worker-2        Started                                                                                                                                                                   0.2s
+ ✔ Container loadbalancer-worker-1        Started                                                                                                                                                                   0.3s
+ ✔ Container loadbalancer-load-balancer-1 Started                                                                                                                                                                   0.4s
+Waiting for balancer to be ready...
+Balancer is up.
+Starting LoadTester...
+Using 8 threads on load balancer at 127.0.0.1:8080
+Sending requests took 218808ms
+Sending requests took 220887ms
+Sending requests took 226643ms
+Sending requests took 229102ms
+Sending requests took 230126ms
+Sending requests took 230233ms
+Sending requests took 232874ms
+Sending requests took 236568ms
+LoadTester finished in 236 s
+Stopping balancer
+[+] down 4/4
+ ✔ Container loadbalancer-load-balancer-1 Removed                                                                                                                                                                   0.6s
+ ✔ Container loadbalancer-worker-1        Removed                                                                                                                                                                   0.5s
+ ✔ Container loadbalancer-worker-2        Removed                                                                                                                                                                   0.5s
+ ✔ Network loadbalancer_net               Removed                                                                                                                                                                   0.0s
+
+========================================
+Running with WORKER_SCALE=4
+========================================
+[+] up 6/6
+ ✔ Network loadbalancer_net               Created                                                                                                                                                                   0.0s
+ ✔ Container loadbalancer-worker-3        Started                                                                                                                                                                   0.6s
+ ✔ Container loadbalancer-worker-1        Started                                                                                                                                                                   0.4s
+ ✔ Container loadbalancer-worker-4        Started                                                                                                                                                                   0.2s
+ ✔ Container loadbalancer-worker-2        Started                                                                                                                                                                   0.5s
+ ✔ Container loadbalancer-load-balancer-1 Started                                                                                                                                                                   0.8s
+Waiting for balancer to be ready...
+Balancer is up.
+Starting LoadTester...
+Using 8 threads on load balancer at 127.0.0.1:8080
+Sending requests took 155278ms
+Sending requests took 166870ms
+Sending requests took 168730ms
+Sending requests took 171800ms
+Sending requests took 172539ms
+Sending requests took 177588ms
+Sending requests took 184325ms
+Sending requests took 184651ms
+LoadTester finished in 184 s
+Stopping balancer
+[+] down 6/6
+ ✔ Container loadbalancer-load-balancer-1 Removed                                                                                                                                                                   0.6s
+ ✔ Container loadbalancer-worker-3        Removed                                                                                                                                                                   0.5s
+ ✔ Container loadbalancer-worker-4        Removed                                                                                                                                                                   0.6s
+ ✔ Container loadbalancer-worker-2        Removed                                                                                                                                                                   0.5s
+ ✔ Container loadbalancer-worker-1        Removed                                                                                                                                                                   0.6s
+ ✔ Network loadbalancer_net               Removed                                                                                                                                                                   0.1s
+
+========================================
+Running with WORKER_SCALE=6
+========================================
+[+] up 8/8
+ ✔ Network loadbalancer_net               Created                                                                                                                                                                   0.0s
+ ✔ Container loadbalancer-worker-6        Started                                                                                                                                                                   0.8s
+ ✔ Container loadbalancer-worker-4        Started                                                                                                                                                                   0.9s
+ ✔ Container loadbalancer-worker-2        Started                                                                                                                                                                   0.2s
+ ✔ Container loadbalancer-worker-3        Started                                                                                                                                                                   0.6s
+ ✔ Container loadbalancer-worker-5        Started                                                                                                                                                                   0.3s
+ ✔ Container loadbalancer-worker-1        Started                                                                                                                                                                   0.5s
+ ✔ Container loadbalancer-load-balancer-1 Started                                                                                                                                                                   1.0s
+Waiting for balancer to be ready...
+Balancer is up.
+Starting LoadTester...
+Using 8 threads on load balancer at 127.0.0.1:8080
+Sending requests took 158503ms
+Sending requests took 158734ms
+Sending requests took 159488ms
+Sending requests took 160273ms
+Sending requests took 163149ms
+Sending requests took 163830ms
+Sending requests took 164000ms
+Sending requests took 171660ms
+LoadTester finished in 171 s
+Stopping balancer
+[+] down 8/8
+ ✔ Container loadbalancer-load-balancer-1 Removed                                                                                                                                                                   0.5s
+ ✔ Container loadbalancer-worker-4        Removed                                                                                                                                                                   0.5s
+ ✔ Container loadbalancer-worker-5        Removed                                                                                                                                                                   0.6s
+ ✔ Container loadbalancer-worker-3        Removed                                                                                                                                                                   0.7s
+ ✔ Container loadbalancer-worker-2        Removed                                                                                                                                                                   0.8s
+ ✔ Container loadbalancer-worker-1        Removed                                                                                                                                                                   0.6s
+ ✔ Container loadbalancer-worker-6        Removed                                                                                                                                                                   0.8s
+ ✔ Network loadbalancer_net               Removed                                                                                                                                                                   0.1s
+
+========================================
+Running with WORKER_SCALE=8
+========================================
+[+] up 10/10
+ ✔ Network loadbalancer_net               Created                                                                                                                                                                   0.0s
+ ✔ Container loadbalancer-worker-8        Started                                                                                                                                                                   0.6s
+ ✔ Container loadbalancer-worker-2        Started                                                                                                                                                                   0.7s
+ ✔ Container loadbalancer-worker-6        Started                                                                                                                                                                   0.8s
+ ✔ Container loadbalancer-worker-5        Started                                                                                                                                                                   1.0s
+ ✔ Container loadbalancer-worker-7        Started                                                                                                                                                                   1.3s
+ ✔ Container loadbalancer-worker-1        Started                                                                                                                                                                   0.2s
+ ✔ Container loadbalancer-worker-3        Started                                                                                                                                                                   1.2s
+ ✔ Container loadbalancer-worker-4        Started                                                                                                                                                                   0.4s
+ ✔ Container loadbalancer-load-balancer-1 Started                                                                                                                                                                   1.4s
+Waiting for balancer to be ready...
+Balancer is up.
+Starting LoadTester...
+Using 8 threads on load balancer at 127.0.0.1:8080
+Sending requests took 153462ms
+Sending requests took 155555ms
+Sending requests took 162733ms
+Sending requests took 164234ms
+Sending requests took 167294ms
+Sending requests took 171660ms
+Sending requests took 172345ms
+Sending requests took 174158ms
+LoadTester finished in 174 s
+Stopping balancer
+[+] down 10/10
+ ✔ Container loadbalancer-load-balancer-1 Removed                                                                                                                                                                   0.6s
+ ✔ Container loadbalancer-worker-7        Removed                                                                                                                                                                   0.7s
+ ✔ Container loadbalancer-worker-4        Removed                                                                                                                                                                   0.9s
+ ✔ Container loadbalancer-worker-2        Removed                                                                                                                                                                   0.9s
+ ✔ Container loadbalancer-worker-5        Removed                                                                                                                                                                   0.5s
+ ✔ Container loadbalancer-worker-1        Removed                                                                                                                                                                   0.6s
+ ✔ Container loadbalancer-worker-8        Removed                                                                                                                                                                   0.5s
+ ✔ Container loadbalancer-worker-3        Removed                                                                                                                                                                   0.6s
+ ✔ Container loadbalancer-worker-6        Removed                                                                                                                                                                   0.8s
+ ✔ Network loadbalancer_net               Removed                                                                                                                                                                   0.1s
+
+========================================
+Running with WORKER_SCALE=10
+========================================
+[+] up 12/12
+ ✔ Network loadbalancer_net               Created                                                                                                                                                                   0.0s
+ ✔ Container loadbalancer-worker-10       Started                                                                                                                                                                   1.0s
+ ✔ Container loadbalancer-worker-3        Started                                                                                                                                                                   1.1s
+ ✔ Container loadbalancer-worker-8        Started                                                                                                                                                                   1.6s
+ ✔ Container loadbalancer-worker-5        Started                                                                                                                                                                   1.4s
+ ✔ Container loadbalancer-worker-7        Started                                                                                                                                                                   1.3s
+ ✔ Container loadbalancer-worker-9        Started                                                                                                                                                                   0.8s
+ ✔ Container loadbalancer-worker-2        Started                                                                                                                                                                   0.3s
+ ✔ Container loadbalancer-worker-4        Started                                                                                                                                                                   0.4s
+ ✔ Container loadbalancer-worker-1        Started                                                                                                                                                                   0.7s
+ ✔ Container loadbalancer-worker-6        Started                                                                                                                                                                   0.5s
+ ✔ Container loadbalancer-load-balancer-1 Started                                                                                                                                                                   1.7s
+Waiting for balancer to be ready...
+Balancer is up.
+Starting LoadTester...
+Using 8 threads on load balancer at 127.0.0.1:8080
+Sending requests took 152347ms
+Sending requests took 157285ms
+Sending requests took 159504ms
+Sending requests took 161548ms
+Sending requests took 162943ms
+Sending requests took 164194ms
+Sending requests took 166825ms
+Sending requests took 166957ms
+LoadTester finished in 166 s
+Stopping balancer
+[+] down 12/12
+ ✔ Container loadbalancer-load-balancer-1 Removed                                                                                                                                                                   0.5s
+ ✔ Container loadbalancer-worker-8        Removed                                                                                                                                                                   0.5s
+ ✔ Container loadbalancer-worker-9        Removed                                                                                                                                                                   1.0s
+ ✔ Container loadbalancer-worker-6        Removed                                                                                                                                                                   0.8s
+ ✔ Container loadbalancer-worker-3        Removed                                                                                                                                                                   0.7s
+ ✔ Container loadbalancer-worker-1        Removed                                                                                                                                                                   0.9s
+ ✔ Container loadbalancer-worker-4        Removed                                                                                                                                                                   0.8s
+ ✔ Container loadbalancer-worker-7        Removed                                                                                                                                                                   0.7s
+ ✔ Container loadbalancer-worker-10       Removed                                                                                                                                                                   0.6s
+ ✔ Container loadbalancer-worker-5        Removed                                                                                                                                                                   0.6s
+ ✔ Container loadbalancer-worker-2        Removed                                                                                                                                                                   1.0s
+ ✔ Network loadbalancer_net               Removed                                                                                                                                                                   0.0s
+
+All runs complete.

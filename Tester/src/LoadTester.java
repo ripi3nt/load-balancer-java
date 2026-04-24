@@ -45,7 +45,11 @@ public class LoadTester {
         long start = System.currentTimeMillis();
         for (int i = 0; i < threadCount; i++) {
             executorService.submit(() -> {
-                sendRequests(1000);
+                try {
+                    sendRequests(1000);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             });
         }
 
@@ -109,16 +113,13 @@ public class LoadTester {
     }
 
     static private AbstractList<String> readFromSocket(Socket socket) throws IOException {
-        socket.setSoTimeout(1000);
+        socket.setSoTimeout(0);
         BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         ArrayList<String> lines = new ArrayList<>();
         String line;
-        try {
-            while ((line = in.readLine()) != null && !line.isEmpty()) {
-                lines.add(line);
-            }
-        } catch (SocketTimeoutException _) {
-
+        while (!in.ready());
+        while ((line = in.readLine()) != null && !line.isEmpty()) {
+            lines.add(line);
         }
 
         return  lines;
