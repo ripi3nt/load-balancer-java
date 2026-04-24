@@ -1,0 +1,206 @@
+%%
+%% This is file `sample-authordraft.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% samples.dtx  (with options: `authordraft')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from sample-authordraft.tex.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%% The first command in your LaTeX source must be the \documentclass command.
+\documentclass[acmtog]{acmart}
+
+\usepackage{pgfplots}
+\usepackage{wrapfig}
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    \normalfont B\kern-0.5em{\scshape i\kern-0.25em b}\kern-0.8em\TeX}}}
+
+\begin{document}
+
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+\title{Load Balancing}
+
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+%% Of note is the shared affiliation of the first two authors, and the
+%% "authornote" and "authornotemark" commands
+%% used to denote shared contribution to the research.
+\author{Jaka Hrvatin}
+\email{89231224@student.upr.si}
+%%
+%% The abstract is a short summary of the work to be presented in the
+%% article.
+\begin{abstract}
+  In a system with high traffic, a single server would likely struggle to handle all incoming requests. To address this, we can distribute the workload across multiple servers — however, this introduces the need for a system that decides which server should handle each request. This is where a load balancer comes in: as the name suggests, it aims to distribute the load evenly across all available servers
+\end{abstract}
+
+%% A "teaser" image appears between the author and affiliation
+%% information and the body of the document, and typically spans the
+%% page.
+\begin{teaserfigure}
+  \includegraphics[width=\textwidth]{assets/LoadBalancer.png}
+  \caption{Load balancer diagram}
+  \Description{Source: https://www.geeksforgeeks.org/computer-networks/static-vs-dynamic-load-balancing/}
+  \label{fig:teaser}
+\end{teaserfigure}
+
+%%
+%% This command processes the author and affiliation and title
+%% information and builds the first part of the formatted document.
+\maketitle
+
+\section{Introduction}
+  In a system with high traffic, a single server would likely struggle to handle all incoming requests. To address this, we can distribute the workload across multiple servers — however, this introduces the need for a system that decides which server should handle each request. This is where a load balancer comes in: as the name suggests, it aims to distribute the load evenly across all available servers
+  This report focuses on the implementation of such a system, as well as testing it in a virtual environment using Docker. The testing will use a varying number of servers and will measure the throughput. This report is divided into three sections: the first covers the implementation of the worker servers, the second covers the load balancer itself, and the third covers the testing.
+
+\newpage
+
+\section{Worker server}
+Firstly we have the worker server for which I had to implement two endpoints: 
+\begin{itemize}
+  \item \textit{/work}: simulates work by calculating the sum of the first n numbers (n is randomly chosen)
+  \item \textit{/health}: returns an ok result which will signify that the server is up and running
+\end{itemize}
+
+The networking part of the project was written using \textbf{Sockets} meaning no other third party libraries were 
+used.
+
+In the main loop of the Worker server we have a ServerSocket whose job is to accept the incoming request and 
+then forward those to one of the threads in the threadpool.
+
+In each thread we then have a socket associated with
+the request that we got from the main thread and we start reading from it. To make my life easier and the code more
+readable I made an HttpRequest data class which holds the information about the request I recieved in a nicer 
+format than just plain text.
+
+After that its time to actually do what the request asks us to. Here we have two
+options which were mentioned above. For the first one we just simulate work and then reply with an OK response
+whereas in the health endpoint we just reply with the OK response.
+
+This is it for the worker server so now lets move on to the main part of this report.
+
+\section{Load Balancer}
+The load balancer is made up of two main parts. The proxy server and the load balancing algorithm which
+chooses the server to which to forward the request to.
+
+Similar to the worker server the load balancer also has a Server socket which accepts incoming requests
+and then forwards them to threads in the threadpool. From there each thread handles the request based on
+the request endpoint. 
+
+Since the \texit{/health} endpoint is simpler to explain i will start with that. On this 
+endpoint the server simply checks if atleast one of the servers its connected to is up and working. Note that this
+does not call the health endpoint on the worker threads but simply checks the state that the load balancer has 
+locally. This state is periodically updated through the HealthChecker which sends the request to the health 
+endpoint on the worker servers.
+
+The \textit{/work} endpoint works a little differently since it has to actually forward the request to one of the
+servers. To do that it first selects the server based on the algorithm we provide to the load balancer. In
+my case I only implemented round robin which is simple and gets the job done relatively well (it could be an
+interesting field of testing to try different algorithms and compare their performances). From there we connect
+to the socket associated with the server we got from the algorithm and send the original request as is and dont
+manipulate it (note that modern proxies will add special headers indicating that the request came from a 
+load balancer). We then wait for the response from the worker server and then write back to the original client
+the response from the worker exactly as is and again dont modify it.
+
+In both of these endpoints it is important to have a timeout on the sockets because otherwise if a server wouldnt
+be accessible and we would be waiting for a request we would block the thread forever.
+
+\section{Testing}
+
+\subsection{Setup}
+To test the load balancer I prepared a docker-compose file which is a way to launch multiple docker files at once
+and also have them connected on a network inside docker. Here it was important to me that I chose not to go for 
+the "swarm" mode since that has a load balancer already built in.
+
+From there it was just a matter of spinnig up the correct number of worker servers (the number is provided by an
+environment variable), the load balancer where I had to map the correct ports from inside docker to the correct
+ports on my actual machine so it is accessible from outside docker aswell and lastly the network where all of these
+servers live. It is important to note that to access the workers I was able to use the worker names since the
+internal DNS server automatically translates those to correct IP addresses which saved me the trouble of having to
+discover the servers on the network. 
+
+After that I had to write a tester script which had to be able to have multiple threads all sending requests to 
+the load balancer at the same time. Here I has some trouble since I did not realize that because of tasks switching
+on the CPU the timeout timer was given much too little time and most of the requests would then finish early but
+were unsuccessful.
+
+\subsection{Hardware used}
+\begin{itemize}
+  \item CPU: Ryzen 7 2700x 
+  \item RAM: 8GB DDR4
+\end{itemize}
+
+\subsection{Results}
+For testing 8 threads were used where each one sent a thousand request to the \textit{/work} endpoint.
+\begin{table}[h]
+\begin{tabular}{|l|l|}
+\hline
+           & \begin{tabular}[c]{@{}l@{}}Time\\ (in seconds)\end{tabular} \\ \hline
+2 workers  &                           236                                  \\ \hline
+4 workers  &                           184                                  \\ \hline
+6 workers  &                           171                                  \\ \hline
+8 workers  &                           174                                  \\ \hline
+10 workers &                           166                                  \\ \hline
+\end{tabular}
+\end{table}
+
+\onecolumn
+\begin{wrapfigure}{l}{0.5\textwidth}
+\begin{tikzpicture}
+\begin{axis}[
+    title={Time to complete 8000 requests},
+    xlabel={No. worker servers},
+    ylabel={Time in seconds},
+    xmin=0, xmax=15,
+    ymin=0, ymax=300,
+    xtick={0, 2, 4, 6, 8, 10, 12, 14},
+    ytick={0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300},
+    legend pos=north east,
+    ymajorgrids=true,
+    grid style=dashed,
+]
+
+\addplot[
+    color=blue,
+    mark=square,
+    ]
+    coordinates {
+    (2, 236)(4, 184)(6 ,171)(8, 174)(10, 166)
+    };
+\legend{Measured performance}
+
+\addplot[red, thick, domain=0:14, samples=100] {160 + 150 * exp(-x * 0.4)};
+\addlegendentry{Expected performance}
+
+\end{axis}
+\end{tikzpicture}
+  
+\end{wrapfigure}
+
+As you can see from the graph, the performance improvement began to diminish with each additional worker, which was anticipated — after a certain number of threads, they cannot be utilized more efficiently without changes to the code. I think performance could be further improved by having a thread that is waiting for a network response hand off to another task in the meantime, and then resume handling the original request once the response arrives. This approach is not guaranteed to produce better results, since constant context switching could also negatively impact performance, but I believe it is worth considering.
+
+\section{Conclusion}
+To conclude, scaling servers is effective but only up to a certain point, after which one should consider improving the load balancer itself. In my testing I was limited by hardware, so the results may not reflect the actual performance of this system in a real environment, where each server would likely run on its own dedicated hardware rather than sharing it. As mentioned earlier in the report, comparing different load balancing algorithms and evaluating how each performs under different workloads could also be an interesting area for further study.
+
+\end{document}
+\endinput
